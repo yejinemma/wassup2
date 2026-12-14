@@ -1,0 +1,14 @@
+{
+  "name": "snapad",
+  "version": "0.1.0",
+  "description": "상품 URL 하나로 광고 배너와 숏폼 영상을 만드는 셀러용 도구",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

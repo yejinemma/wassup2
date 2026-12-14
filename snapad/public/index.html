@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SnapAd · 상품 URL로 광고 만들기</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo"><span class="logo-mark">S</span> SnapAd</div>
+    <p class="tagline">상품 URL 하나로 광고 배너와 숏폼 영상을 만들어요</p>
+  </header>
+
+  <section class="hero">
+    <form id="urlForm" class="url-form">
+      <input id="urlInput" type="url" placeholder="상품 페이지 URL을 붙여넣으세요 (예: 카페24, 스마트스토어 상품 페이지)" required />
+      <button type="submit" id="fetchBtn">광고 만들기</button>
+    </form>
+    <p id="status" class="status" role="status"></p>
+  </section>
+
+  <main class="workspace">
+    <aside class="panel">
+      <h2>상품 정보</h2>
+      <label>상품명<input id="fTitle" type="text" /></label>
+      <div class="row">
+        <label>판매가<input id="fPrice" type="number" min="0" step="10" /></label>
+        <label>정가 (할인 전)<input id="fOriginal" type="number" min="0" step="10" /></label>
+      </div>
+      <label>브랜드·스토어명<input id="fBrand" type="text" /></label>
+      <label class="file">상품 이미지 바꾸기<input id="fImage" type="file" accept="image/*" /></label>
+
+      <h2>광고 문구 <button type="button" id="rerollBtn" class="ghost small">문구 다시 뽑기</button></h2>
+      <label>헤드라인<input id="fHeadline" type="text" /></label>
+      <label>서브 문구<input id="fSub" type="text" /></label>
+      <label>버튼 문구<input id="fCta" type="text" /></label>
+    </aside>
+
+    <section class="stage">
+      <div class="size-tabs" id="sizeTabs" role="tablist"></div>
+      <div class="canvas-wrap">
+        <canvas id="preview"></canvas>
+      </div>
+      <div class="actions">
+        <button type="button" id="playBtn" class="ghost">▶ 애니메이션 미리보기</button>
+        <button type="button" id="pngBtn">이미지 저장 (PNG)</button>
+        <button type="button" id="allPngBtn" class="ghost">모든 사이즈 저장</button>
+        <button type="button" id="videoBtn" class="accent">영상 만들기 (6초)</button>
+      </div>
+      <p id="videoStatus" class="status small"></p>
+    </section>
+
+    <aside class="panel">
+      <h2>템플릿 <span class="count" id="comboCount"></span> <button type="button" id="randomBtn" class="ghost small">랜덤</button></h2>
+      <div class="layout-grid" id="layoutGrid"></div>
+      <h2>색상</h2>
+      <div class="palette-grid" id="paletteGrid"></div>
+    </aside>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
